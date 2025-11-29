@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notícias Escolares - Etec TM</title>
+    <link rel="stylesheet" href="noticias.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header CPS -->
+    <header class="cps-header">
+        <div class="governo-sp-banner">
+            <div class="container">
+                <img src="logo-governo-do-estado-sp.png" alt="Governo do Estado de São Paulo" class="governo-logo">
+                <span class="banner-text">Governo do Estado de São Paulo</span>
+            </div>
+        </div>
+        
+        <div class="cps-main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logos-container">
+                        <img src="centro-paula-souza-logo.svg" alt="Centro Paula Souza" class="cps-logo">
+                    </div>
+                    
+                    <div class="school-info">
+                        <h1>Etec Takashi Morita</h1>
+                        <p>Portal de Notícias Escolares</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seletor de Tema -->
+    <div class="theme-selector">
+        <button class="theme-toggle">
+            <i class="theme-icon fas fa-moon"></i>
+            <span class="theme-text">Modo Escuro</span>
+        </button>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Estatísticas -->
+            <div class="stats-section">
+                <div class="cps-card stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Próximo Evento</h3>
+                        <p id="nextEvent">Feira de Ciências</p>
+                    </div>
+                </div>
+                <div class="cps-card stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Notícias Ativas</h3>
+                        <p id="activeNews">12</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="controls-section cps-card">
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="categoryFilter" class="cps-label">Filtrar por Categoria:</label>
+                        <select id="categoryFilter" class="cps-select">
+                            <option value="all">Todas as Categorias</option>
+                            <option value="events">Eventos</option>
+                            <option value="trips">Passeios</option>
+                            <option value="academic">Acadêmico</option>
+                            <option value="sports">Esportes</option>
+                            <option value="cultural">Cultural</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="searchNews" class="cps-label">Buscar Notícias:</label>
+                        <div class="search-container">
+                            <input type="text" id="searchNews" class="cps-input" placeholder="Digite para buscar...">
+                            <i class="search-icon fas fa-search"></i>
+                        </div>
+                    </div>
+                    <button id="refreshBtn" class="cps-btn cps-btn-secondary">
+                        <i class="fas fa-sync-alt"></i>
+                        Atualizar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notícia em Destaque -->
+            <div class="featured-section">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Destaque da Semana
+                </h2>
+                <div class="featured-news cps-card" id="featuredNews">
+                    <!-- Conteúdo será preenchido via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Grid de Notícias -->
+            <div class="news-section">
+                <h2 class="section-title">
+                    <i class="fas fa-newspaper"></i>
+                    Todas as Notícias
+                </h2>
+                
+                <div class="news-grid" id="newsGrid">
+                    <!-- Notícias serão geradas via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Calendário de Eventos -->
+            <div class="events-section">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Calendário de Eventos
+                </h2>
+                
+                <div class="events-timeline cps-card" id="eventsTimeline">
+                    <!-- Eventos serão gerados via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Ações Rápidas -->
+            <div class="actions-section">
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    Ações Rápidas
+                </h2>
+                
+                <div class="actions-grid">
+                    <div class="action-card cps-card" onclick="showCategory('events')">
+                        <div class="action-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <h3>Eventos</h3>
+                        <p>Próximos eventos escolares</p>
+                    </div>
+                    <div class="action-card cps-card" onclick="showCategory('trips')">
+                        <div class="action-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h3>Passeios</h3>
+                        <p>Visitas técnicas e culturais</p>
+                    </div>
+                    <div class="action-card cps-card" onclick="showCategory('sports')">
+                        <div class="action-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h3>Esportes</h3>
+                        <p>Competições e jogos</p>
+                    </div>
+                    <div class="action-card cps-card" onclick="showModal('subscribe')">
+                        <div class="action-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Notificações</h3>
+                        <p>Receba alertas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="cps-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-university"></i> Etec TM</h4>
+                    <p>Tenente Aviador Gustavo Klug</p>
+                    <p>Educação profissional de qualidade</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-map-marker-alt"></i> Localização</h4>
+                    <p>Rua exemplo, 123</p>
+                    <p>Bairro exemplo - CEP: 00000-000</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-phone"></i> Contato</h4>
+                    <p>Telefone: (11) 0000-0000</p>
+                    <p>Email: contato@etec.sp.gov.br</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Portal de Notícias Escolares - Última atualização: <span id="lastUpdate">15/04/2024</span></p>
+                <p>&copy; 2024 Centro Paula Souza - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para detalhes da notícia -->
+    <div id="newsModal" class="modal">
+        <div class="modal-content cps-card large">
+            <span class="close-modal">&times;</span>
+            <div id="modalContent">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de inscrição -->
+    <div id="subscribeModal" class="modal">
+        <div class="modal-content cps-card">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-envelope"></i> Receba Notificações</h2>
+            <div class="subscribe-form">
+                <p>Cadastre-se para receber as últimas notícias da escola por email:</p>
+                <input type="email" placeholder="seu@email.com" class="cps-input">
+                <div class="preference-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Eventos Escolares
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Passeios e Visitas
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Notas e Resultados
+                    </label>
+                </div>
+                <button class="cps-btn cps-btn-primary subscribe-btn">Cadastrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="noticias.js"></script>
+</body>
+</html>

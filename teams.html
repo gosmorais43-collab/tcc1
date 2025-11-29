@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipes do Teams - Sistema Futurista</title>
+    <link rel="stylesheet" href="teams.css">
+</head>
+<body>
+
+    <button id="themeToggle" class="theme-toggle">
+    <span class="toggle-icon">🌙</span>
+    <span class="toggle-text">Modo Escuro</span>
+</button>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="pulse"></span>
+                    EQUIPES DO TEAMS
+                </h1>
+                <p class="subtitle">Acesse todas as equipes e canais da sua turma</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Equipes Ativas</h3>
+                        <p id="activeTeams">8</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3>Sua Turma</h3>
+                        <p id="currentClass">1º Automação A</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="courseSelect">Curso:</label>
+                <select id="courseSelect" class="futurist-select">
+                    <option value="automacao">Automação Industrial</option>
+                    <option value="desenvolvimento">Adiministração</option>
+                    <option value="eletronica">Eletrônica</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="classSelect">Turma:</label>
+                <select id="classSelect" class="futurist-select">
+                    <option value="1A">1º Ano A</option>
+                    <option value="1B">1º Ano B</option>
+                    <option value="2A">2º Ano A</option>
+                    <option value="2B">2º Ano B</option>
+                    <option value="3A">3º Ano A</option>
+                    <option value="3B">3º Ano B</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="searchTeams">Buscar Equipes:</label>
+                <div class="search-container">
+                    <input type="text" id="searchTeams" placeholder="Digite o nome da equipe...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            <button id="refreshBtn" class="refresh-btn">
+                <span class="btn-icon">🔄</span>
+                Atualizar
+            </button>
+        </div>
+
+        <!-- Teams Overview -->
+        <div class="overview-section">
+            <h2 class="section-title">
+                <span class="icon">📊</span>
+                Visão Geral das Equipes
+            </h2>
+            <div class="overview-cards">
+                <div class="overview-card">
+                    <div class="overview-icon">💬</div>
+                    <div class="overview-content">
+                        <h3>Canais Ativos</h3>
+                        <p class="overview-value" id="activeChannels">24</p>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">👨‍🏫</div>
+                    <div class="overview-content">
+                        <h3>Professores</h3>
+                        <p class="overview-value" id="totalTeachers">12</p>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">📁</div>
+                    <div class="overview-content">
+                        <h3>Arquivos</h3>
+                        <p class="overview-value" id="totalFiles">156</p>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">🔔</div>
+                    <div class="overview-content">
+                        <h3>Atividades</h3>
+                        <p class="overview-value" id="pendingActivities">8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teams Grid -->
+        <div class="teams-section">
+            <h2 class="section-title">
+                <span class="icon">👥</span>
+                Equipes da Turma
+            </h2>
+            
+            <div class="teams-grid" id="teamsGrid">
+                <!-- Equipes serão geradas via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Quick Access -->
+        <div class="quick-access-section">
+            <h2 class="section-title">
+                <span class="icon">⚡</span>
+                Acesso Rápido
+            </h2>
+            
+            <div class="quick-access-grid">
+                <div class="access-card" onclick="openTeamsLink('general')">
+                    <div class="access-icon">🏠</div>
+                    <h3>Geral da Turma</h3>
+                    <p>Acesso à equipe principal</p>
+                </div>
+                <div class="access-card" onclick="openTeamsLink('assignments')">
+                    <div class="access-icon">📝</div>
+                    <h3>Atividades</h3>
+                    <p>Tarefas e trabalhos</p>
+                </div>
+                <div class="access-card" onclick="openTeamsLink('materials')">
+                    <div class="access-icon">📚</div>
+                    <h3>Materiais</h3>
+                    <p>Apostilas e recursos</p>
+                </div>
+                <div class="access-card" onclick="openTeamsLink('calendar')">
+                    <div class="access-icon">📅</div>
+                    <h3>Calendário</h3>
+                    <p>Eventos e prazos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section">
+            <h2 class="section-title">
+                <span class="icon">🔄</span>
+                Atividade Recente
+            </h2>
+            
+            <div class="activity-timeline" id="activityTimeline">
+                <!-- Atividades serão geradas via JavaScript -->
+            </div>
+        </div>
+
+    <!-- Modal para detalhes da equipe -->
+    <div id="teamModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalContent">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="teams.js"></script>
+</body>
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professores - Etec TM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIÁVEIS CPS ===== */
+        :root {
+            /* Cores Oficiais CPS */
+            --cps-azul-escuro: #004A80;
+            --cps-azul-medio: #0066B3;
+            --cps-azul-claro: #0078D7;
+            --cps-laranja: #F36F21;
+            --cps-amarelo: #FFB900;
+            --cps-verde: #107C10;
+            --cps-vermelho: #D13438;
+            
+            /* Tons de cinza */
+            --cps-cinza-escuro: #333333;
+            --cps-cinza-medio: #666666;
+            --cps-cinza-claro: #CCCCCC;
+            --cps-cinza-muito-claro: #F5F5F5;
+            --cps-branco: #FFFFFF;
+            
+            /* Cores de texto */
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-light: #FFFFFF;
+            
+            /* Espaçamento */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Bordas */
+            --border-radius: 4px;
+            --border-color: #DDDDDD;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-tertiary: #3d3d3d;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --border-color: #444444;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #dee2e6;
+        }
+
+        /* ===== ESTILOS GERAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        /* ===== HEADER OFICIAL CPS ===== */
+        .cps-header {
+            background: var(--cps-branco);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .governo-sp-banner {
+            background: var(--cps-azul-escuro);
+            padding: var(--spacing-xs) 0;
+        }
+
+        .governo-sp-banner .container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .governo-logo {
+    height: 35px;
+    width: auto;
+    filter: brightness(1.1) saturate(1.1); /* Aumenta brilho e saturação */
+}
+
+        .cps-main-header {
+            padding: var(--spacing-sm) 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+        }
+
+        .logos-container {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .cps-logo {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cps-cinza-muito-claro);
+            border: 2px dashed var(--cps-cinza-claro);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-sm);
+            color: var(--cps-cinza-medio);
+            font-size: 0.8rem;
+            text-align: center;
+            min-height: 60px;
+            min-width: 200px;
+        }
+
+        [data-theme="dark"] .logo-placeholder {
+            background: var(--bg-secondary);
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .school-info {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .school-info h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cps-azul-escuro);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        [data-theme="dark"] .school-info h1 {
+            color: var(--cps-azul-claro);
+        }
+
+        .school-info p {
+            font-size: 0.9rem;
+            color: var(--cps-cinza-medio);
+            font-weight: 400;
+        }
+
+        /* ===== SELETOR DE TEMA ===== */
+        .theme-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--cps-azul-claro);
+            color: var(--cps-branco);
+            border: none;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .theme-toggle:hover {
+            background: var(--cps-azul-medio);
+            transform: translateY(-1px);
+        }
+
+        /* ===== CONTEÚDO PRINCIPAL ===== */
+        .main-content {
+            padding: var(--spacing-xl) 0;
+            min-height: 60vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .page-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--cps-azul-escuro);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        [data-theme="dark"] .page-header h2 {
+            color: var(--cps-azul-claro);
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* ===== BARRA DE PESQUISA ===== */
+        .search-section {
+            background: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-sm);
+            padding-left: 45px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--cps-azul-claro);
+            box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--spacing-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--cps-cinza-medio);
+        }
+
+        /* ===== TABELA DE PROFESSORES ===== */
+        .teachers-table-container {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .teachers-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-primary);
+        }
+
+        .teachers-table th {
+            background: var(--cps-azul-escuro);
+            color: var(--cps-branco);
+            padding: var(--spacing-md);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 3px solid var(--cps-laranja);
+        }
+
+        .teachers-table td {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .teachers-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .teachers-table tr {
+            transition: background-color 0.3s ease;
+        }
+
+        .teachers-table tr:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* ===== LINKS ===== */
+        .email-link {
+            color: var(--cps-azul-claro);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .email-link:hover {
+            color: var(--cps-azul-escuro);
+            text-decoration: underline;
+        }
+
+        .external-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: 6px 12px;
+            background: var(--cps-laranja);
+            color: var(--cps-branco);
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .external-link:hover {
+            background: var(--cps-azul-escuro);
+            transform: translateY(-1px);
+        }
+
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+
+        /* ===== MENSAGEM SEM RESULTADOS ===== */
+        .no-results {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-secondary);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--cps-cinza-medio);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* ===== FOOTER OFICIAL CPS ===== */
+        .cps-footer {
+            background: var(--cps-azul-escuro);
+            color: var(--cps-branco);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer-section h4 {
+            color: var(--cps-laranja);
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            margin-bottom: var(--spacing-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--spacing-sm);
+            }
+            
+            .logos-container {
+                justify-content: center;
+            }
+            
+            .teachers-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .teachers-table th,
+            .teachers-table td {
+                min-width: 150px;
+            }
+            
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .theme-selector {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: var(--spacing-md);
+                display: flex;
+                justify-content: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--spacing-xs);
+            }
+            
+            .school-info h1 {
+                font-size: 1.3rem;
+            }
+            
+            .page-header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .teachers-table {
+                font-size: 0.85rem;
+            }
+            
+            .teachers-table th,
+            .teachers-table td {
+                padding: var(--spacing-sm);
+            }
+
+            .logos-container {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .teachers-table tr {
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header CPS -->
+    <header class="cps-header">
+        <div class="governo-sp-banner">
+            <div class="container">
+                <!-- Logo Governo SP -->
+                <img src="logo-governo-do-estado-sp.png" alt="Governo do Estado de São Paulo" class="governo-logo">
+                <span style="color: white; font-weight: 500;">Governo do Estado de São Paulo</span>
+            </div>
+        </div>
+        
+        <div class="cps-main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logos-container">
+                        <!-- Logo CPS -->
+                        <img src="centro-paula-souza-logo.svg" alt="Centro Paula Souza" class="cps-logo">
+                    </div>
+                    
+                    <div class="school-info">
+                        <h1>Etec Takashi Morita</h1>
+                        <p>Lista de Contatos dos Professores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seletor de Tema -->
+    <div class="theme-selector">
+        <button class="theme-toggle">
+            <i class="theme-icon fas fa-moon"></i>
+            <span class="theme-text">Modo Escuro</span>
+        </button>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2><i class="fas fa-chalkboard-teacher"></i> Corpo Docente</h2>
+                <p>Lista completa de professores e seus contatos</p>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="search-section">
+                <div class="search-container">
+                    <i class="search-icon fas fa-search"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar professor...">
+                </div>
+            </div>
+
+            <!-- Tabela de Professores -->
+            <div class="teachers-table-container">
+                <table class="teachers-table">
+                    <thead>
+                        <tr>
+                            <th>Professor</th>
+                            <th>E-mail</th>
+                            <th>Site</th>
+                            <th>Lattes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherTableBody">
+                        <!-- Os dados dos professores serão inseridos aqui via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mensagem Sem Resultados -->
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>Nenhum professor encontrado</h3>
+                <p>Tente alterar os termos da busca</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="cps-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-university"></i> Etec TM</h4>
+                    <p>Tenente Aviador Gustavo Klug</p>
+                    <p>Educação profissional de qualidade</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-map-marker-alt"></i> Localização</h4>
+                    <p>Rua exemplo, 123</p>
+                    <p>Bairro exemplo - CEP: 00000-000</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-phone"></i> Contato</h4>
+                    <p>Telefone: (11) 0000-0000</p>
+                    <p>Email: contato@etec.sp.gov.br</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Centro Paula Souza - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== SISTEMA DE TEMA CLARO/ESCURO =====
+        function initializeThemeSystem() {
+            // Verificar preferência salva
+            function getThemePreference() {
+                const savedTheme = localStorage.getItem('cps-theme');
+                if (savedTheme) {
+                    return savedTheme;
+                }
+                // Verificar preferência do sistema
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    return 'light';
+                }
+                return 'dark';
+            }
+
+            // Aplicar o tema
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('cps-theme', theme);
+                updateThemeButton(theme);
+            }
+
+            // Atualizar texto do botão
+            function updateThemeButton(theme) {
+                const themeText = document.querySelector('.theme-text');
+                const themeIcon = document.querySelector('.theme-icon');
+                
+                if (themeText && themeIcon) {
+                    if (theme === 'light') {
+                        themeText.textContent = 'Modo Escuro';
+                        themeIcon.className = 'theme-icon fas fa-moon';
+                    } else {
+                        themeText.textContent = 'Modo Claro';
+                        themeIcon.className = 'theme-icon fas fa-sun';
+                    }
+                }
+            }
+
+            // Alternar entre temas
+            function toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                applyTheme(newTheme);
+            }
+
+            // Adicionar evento de clique
+            function bindThemeEvents() {
+                const themeToggle = document.querySelector('.theme-toggle');
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', toggleTheme);
+                }
+            }
+
+            // Escutar mudanças de tema do sistema
+            function watchSystemTheme() {
+                if (window.matchMedia) {
+                    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+                        if (!localStorage.getItem('cps-theme')) {
+                            applyTheme(e.matches ? 'light' : 'dark');
+                        }
+                    });
+                }
+            }
+
+            // Inicializar
+            function init() {
+                const theme = getThemePreference();
+                applyTheme(theme);
+                bindThemeEvents();
+                watchSystemTheme();
+            }
+
+            init();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar sistema de temas primeiro
+            initializeThemeSystem();
+
+            // Dados dos professores (apenas alguns exemplos para demonstração)
+            const professores = [
+                {nome: "ADRIANO OLIVEIRA BARBOSA", email: "", site: "", lattes: ""},
+                {nome: "ADRIANO OLIVEIRA COTA", email: "", site: "", lattes: ""},
+                {nome: "ADRIANO RESENDE DO NASCIMENTO", email: "adriano.nascimento16@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "ADRIANO SANTOS CERQUEIRA", email: "ascpuc@gmail.com", site: "", lattes: ""},
+                {nome: "AGNALDO MARQUES CRUZ", email: "profagnaldologistica@hotmail.com", site: "", lattes: ""},
+                {nome: "AIRTON CRUZ SILVA", email: "airton.silva01@etec.sp.gov.br", site: "", lattes: "http://lattes.cnpq.br/3420888237546567"},
+                {nome: "ALESSANDRA SOUSA DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "ALESSANDRA SOUSA DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "ALEX SANDRO SANTOS SILVA", email: "", site: "", lattes: ""},
+                {nome: "ALEXANDRE ALVES SIMAO", email: "alexandre.simao3@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "ALIDA TEREZINHA DE FARIAS", email: "atfarias0812@gmail.com", site: "", lattes: ""},
+                {nome: "ALLAN ARAUJO COELHO", email: "", site: "", lattes: ""},
+                {nome: "ALMIR SOARES DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "AMANDA APARECIDA PUPPIM", email: "", site: "", lattes: ""},
+                {nome: "ANA CASSIA DOS SANTOS HAYASHI", email: "anacassiahayashi@gmail.com", site: "", lattes: ""},
+                {nome: "ANA LUCIA CALACA", email: "regina.dias6@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "ANA LUCIA CALACA", email: "", site: "", lattes: ""},
+                {nome: "ANDRE DE LUCAS OLIVERO", email: "", site: "", lattes: ""},
+                {nome: "ANDRE LOPES LOULA", email: "", site: "", lattes: ""},
+                {nome: "ANDREIA REIMBERG FREITAS", email: "", site: "", lattes: ""},
+                {nome: "ANDREZA CAPIOTTO CAVOLI", email: "", site: "", lattes: ""},
+                {nome: "ANGELA MARIA DA PÁSCOA CAMPOS MADRINI", email: "", site: "", lattes: ""},
+                {nome: "ANIZIO DOS SANTOS", email: "", site: "servdata.cnt.br", lattes: ""},
+                {nome: "ANTONIO CARLOS AUGUSTO MARINHO", email: "", site: "", lattes: ""},
+                {nome: "ANTONIO CARLOS MOTA", email: "", site: "", lattes: ""},
+                {nome: "ANTONIO CARLOS ROCHA DOS SANTOS", email: "", site: "", lattes: ""},
+                {nome: "ARAQUEM BRUNO LOPES FERNANDES", email: "", site: "", lattes: ""},
+                {nome: "ARINDA MARIA DA ROCHA", email: "arindarocha@hotmail.com", site: "", lattes: ""},
+                {nome: "ARLETE NUNES DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "BENTO ALVES CERQUEIRA CESAR FILHO", email: "bento.cesar@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "BRUNA SOARES DE SOUZA", email: "", site: "", lattes: ""},
+                {nome: "BRUNO PEREIRA DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "CAMILA DUARTE BALDINI", email: "camila.baldini01@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "CAMILO CORDEIRO PEDRA", email: "", site: "", lattes: ""},
+                {nome: "CHRISTIAN FERREIRA DE OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "CINTIA MARIA DE OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "CLÉBER PEREIRA CALÇA", email: "", site: "", lattes: ""},
+                {nome: "CRISOGONO ANTONIO MARTINS", email: "crisomartins@hotmail.com", site: "", lattes: ""},
+                {nome: "CRISTIANE FURLAN", email: "cristiane.furlan@etec.sp.gov.br", site: "", lattes: "http://lattes.cnpq.br/2962985541949900"},
+                {nome: "CRISTIANE SANCHEZ MACEDO DE SOUZA", email: "cristiane.souza114@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "DANIEL MARCOLINO", email: "profdanhiel@etectm.com", site: "", lattes: ""},
+                {nome: "DANIELLA BARBOSA BUTTLER", email: "", site: "", lattes: ""},
+                {nome: "DANILLO MARCHESANO RAMOS ALVES", email: "danillo.marchesano@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "DARIO CORTEZ PARE", email: "dario.pare01@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "DENER EVANGELISTA DA CRUZ", email: "", site: "", lattes: ""},
+                {nome: "DENILSON SERRA RODRIGUES DA ROCHA", email: "", site: "", lattes: ""},
+                {nome: "DENISE VILELA SANTUCCI", email: "", site: "", lattes: ""},
+                {nome: "DIMAS PEDROSO NETO", email: "", site: "", lattes: ""},
+                {nome: "EDISON KANASHIRO", email: "edison.kanashiro01@etec.sp.gov.br", site: "-x-", lattes: "-x-"},
+                {nome: "EDSON DE OLIVEIRA", email: "edsondeoliveira64@homail.com", site: "", lattes: ""},
+                {nome: "EDSON JOSE RODRIGUES", email: "edson.rodrigues23@etec.sp.gov.br", site: "www.etectm.com", lattes: ""},
+                {nome: "EDUARDO ARMANI", email: "professoreduardoetec@gmail.com", site: "", lattes: ""},
+                {nome: "EDUARDO AUGUSTO PASCOAL", email: "", site: "", lattes: ""},
+                {nome: "EDUARDO DE SOUZA SANTOS", email: "", site: "", lattes: ""},
+                {nome: "EGLE MENDES MARTINS", email: "", site: "", lattes: ""},
+                {nome: "ELENICE DA SILVA", email: "elenice.silva3@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "ELIANA XAVIER DE OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "ELIANE APARECIDA RODRIGUES SILVA", email: "", site: "", lattes: ""},
+                {nome: "ELISABETH TOLEDO DA SILVA", email: "elisabeth.silva12@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "ELVIS RODRIGO MARQUES", email: "", site: "", lattes: ""},
+                {nome: "EMILIO MENDES DOS REIS", email: "", site: "", lattes: ""},
+                {nome: "ERCILIA DORTH SILVEIRA", email: "", site: "", lattes: ""},
+                {nome: "ERNESTO AUGUSTO MOURA", email: "", site: "2731379541570370", lattes: ""},
+                {nome: "EUCLIDES OLIVEIRA DOS SANTOS", email: "euclides.santos@etec.sp.gov.br", site: "euclides.oliveira2012@bol.com.br", lattes: "euclides.oliveira2012@bol.com.br"},
+                {nome: "EUDES CRISTINO DE FRANCA", email: "eudes.crisfranca@gmail.com.br", site: "w", lattes: "w"},
+                {nome: "FABIANA ESTELA DA SILVA YAMANA", email: "fabiana.yamana@etec.sp.gov.br", site: "", lattes: "http://lattes.cnpq.br/2985081754107470"},
+                {nome: "FABIOLA DE TORRES SANTOS", email: "", site: "", lattes: ""},
+                {nome: "FELIPE CORDEIRO FRANCISCO", email: "", site: "", lattes: ""},
+                {nome: "FELIPE JOSE HENRIQUE DOS SANTOS", email: "", site: "", lattes: ""},
+                {nome: "FERNANDO ALMEIDA OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "FLANY TOLEDO", email: "", site: "", lattes: ""},
+                {nome: "FLAVIA CHRISTINA ANDRADE GRIMM", email: "", site: "", lattes: ""},
+                {nome: "FLAVIA REGINA DE MELO OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "FLAVIO FERREIRA BENTO", email: "flavio.bento3@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "GABRIELA MOURA DA SILVEIRA", email: "gabriela.silveira36@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "GERALDO LUIS ANTUNES LINS", email: "", site: "", lattes: ""},
+                {nome: "GILMAR CARLOS DE CAMPOS", email: "", site: "", lattes: ""},
+                {nome: "GLAUCIA DE ANDRADE DORIA", email: "", site: "", lattes: ""},
+                {nome: "GUILHERME KENJI YAMAMOTO", email: "guilherme.yamamoto3@etec.sp.gov.br", site: "http://superkinji.wix.com/prof-guilherme#!eco/c1v2", lattes: "http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=k4602142u2"},
+                {nome: "HERMAN SCHNABEL FRAGOSO", email: "", site: "", lattes: ""},
+                {nome: "HERODES BESERRA CAVALCANTI", email: "", site: "", lattes: ""},
+                {nome: "IGOR IVANOWSKY CALMON NOGUEIRA DA GAMA", email: "", site: "", lattes: ""},
+                {nome: "ISABEL GUIMARAES VIEIRA DE SOUZA", email: "", site: "", lattes: ""},
+                {nome: "ITALO DE MENEZES LESSA", email: "italo.lessa01@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "IVANIA SCHUMACKER", email: "ivania.schumacker01@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "JANDER TEMISTOCLES DE OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "JAQUELINI RIBEIRO DIAS", email: "", site: "", lattes: ""},
+                {nome: "JOAO BALON", email: "joaobalon_professor@msn.com", site: "", lattes: ""},
+                {nome: "JOAO DIAS SIQUEIRA JUNIOR", email: "joao.siqueira50@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "JOAO LOPES DA SILVA NETO", email: "joao.silva1078@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "JOAO SANCHEZ", email: "joao.sanchez.professor@gmail.com", site: "", lattes: ""},
+                {nome: "JONAS SOARES FILHO", email: "", site: "", lattes: ""},
+                {nome: "JOSE ANTONIO RIBEIRO JUNIOR", email: "jose.ribeiro165@etec.sp.gov.br", site: "", lattes: "http://lattes.cnpq.br/2688353828458154"},
+                {nome: "JOSE APARECIDO DE SOUZA", email: "jose.souza251@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "JOSE AUGUSTO RODRIGUES", email: "", site: "", lattes: ""},
+                {nome: "JOSE CURIACOS NETO", email: "curiacosmarketing@hotmail.com", site: "", lattes: ""},
+                {nome: "JOSE MARCELO DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "JOSE ROBERTO DE AQUINO", email: "", site: "", lattes: ""},
+                {nome: "JOSE SALO GANDELMAN", email: "", site: "", lattes: ""},
+                {nome: "JULIAN ANTHONY MURRAY CARRYL", email: "juliancarryl@gmail.com", site: "", lattes: ""},
+                {nome: "JULIANA CARLA CUNHA PEREIRA", email: "juliana.carla.cunha@gmail.com", site: "", lattes: "http:lattes.cnpq.br/3404464122186258"},
+                {nome: "JULIO LANDUCCI DE DEUS", email: "", site: "", lattes: ""},
+                {nome: "KAREN AKEMI SAKUYAMA", email: "karen.sakuyama@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "KARINA GRACIELA SOARES", email: "", site: "", lattes: ""},
+                {nome: "KAROL NUNES NASCIMENTO", email: "", site: "", lattes: ""},
+                {nome: "KATIA DA CONCEICAO RIBEIRO", email: "katia.adm30@gmail.com", site: "", lattes: "https://wwws.cnpq.br/cvlattesweb/pkg_menu.menu?f_cod=7b0eb550c475b0468d616b9650e319fb"},
+                {nome: "KELLY DIAS OLIMPIO", email: "", site: "", lattes: ""},
+                {nome: "LAURELENA CORA MARTINS", email: "", site: "", lattes: ""},
+                {nome: "LEONARDO GUEDES FERREIRA", email: "", site: "", lattes: ""},
+                {nome: "LETICIA ZAMENGO DO NASCIMENTO", email: "leticiazamengo@hotmail.com", site: "", lattes: ""},
+                {nome: "LUCIANA DE SOUZA SILVA", email: "", site: "", lattes: ""},
+                {nome: "LUCIO TADEU COSTABILE", email: "", site: "", lattes: ""},
+                {nome: "LUIS FERNANDO DA SILVA JUNIOR", email: "", site: "", lattes: ""},
+                {nome: "LUIZ ANTONIO DA CRUZ JUNIOR", email: "luiz.cruz29@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "LUIZ CARLOS ALONSO LOZANO", email: "", site: "", lattes: ""},
+                {nome: "LUIZ CARLOS DE FREITAS", email: "lcfreitas2011@terra.com.br", site: "", lattes: ""},
+                {nome: "MARCELIANA MENDES DOS REIS", email: "", site: "", lattes: ""},
+                {nome: "MARCELLO PAULA CARVALHO", email: "marcello.meta@hotmail.com", site: "", lattes: ""},
+                {nome: "MARCELLO SCARPEL CONTINI", email: "", site: "", lattes: ""},
+                {nome: "MARCELO COELHO DE SOUZA", email: "", site: "", lattes: ""},
+                {nome: "MARCELO DE RICO ELEODORO", email: "marcelo.eleodoro3@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "MARCO ANTONIO DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "MARCOS AUGUSTO PEREIRA DA SILVA", email: "profmarcosaugustops@gmail.com", site: "", lattes: "http://lattes.cnpq.br/1264973102433072"},
+                {nome: "MARCOS JOSE DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "MARCOS LIMA DE OLIVEIRA", email: "marcos.oliveira146@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "MARIA ALICE OLIVA DE OLIVEIRA", email: "o mesmo", site: "", lattes: ""},
+                {nome: "MARIA CRISTINA GAMA BONINI", email: "prof.mariacristina.etec@gmail.com", site: "", lattes: ""},
+                {nome: "MARIA HELENA RIBEIRO SILVA", email: "mribeirohs@yahoo.com.br", site: "", lattes: ""},
+                {nome: "MARLICE GOMES AMARANTE", email: "marlice.amarante@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "NATALIA DE MENEZES LESSA", email: "profnatalialessa@gmail.com", site: "", lattes: ""},
+                {nome: "NATHALIA BARROS MESQUITA MONTAGNER", email: "", site: "", lattes: ""},
+                {nome: "OSSIMAR MENDES TINEL", email: "", site: "", lattes: ""},
+                {nome: "PATRICIA GUIMARAES DE SOUZA", email: "", site: "", lattes: ""},
+                {nome: "PAULO CESAR OLIVEIRA GAMA", email: "prof.gama.paulo@gmail.com", site: "", lattes: ""},
+                {nome: "PAULO FERNANDES PANTALEAO", email: "", site: "", lattes: ""},
+                {nome: "PAULO HENRIQUE DA SILVA", email: "paulohtst@outlook.com", site: "", lattes: ""},
+                {nome: "PAULO HENRIQUE DOS SANTOS", email: "", site: "", lattes: ""},
+                {nome: "PAULO MARCOS NUNES CAMARGO", email: "paulo.camargo37", site: "", lattes: ""},
+                {nome: "PEDRO MAICO CADORNA DE SOUSA", email: "", site: "", lattes: ""},
+                {nome: "RAQUEL CATARINA ALVES LANDIM", email: "", site: "", lattes: ""},
+                {nome: "RAQUEL SCHNOELLER DE TOLEDO", email: "", site: "", lattes: ""},
+                {nome: "REGINA HELENA DIAS GATTI", email: "", site: "", lattes: ""},
+                {nome: "REGINA PEREIRA GARCIA", email: "", site: "", lattes: ""},
+                {nome: "REGINALDO DOS SANTOS", email: "", site: "", lattes: ""},
+                {nome: "REINALDO DA SILVA SANTOS", email: "reinaudo@gmail.com", site: "", lattes: ""},
+                {nome: "RENAN AIROSA MACHADO DE AZEVEDO", email: "renan.mack@gmail.com", site: "", lattes: ""},
+                {nome: "RENATA DE CAMPOS GARCIA", email: "", site: "", lattes: ""},
+                {nome: "RENATA SARAIVA CORREA DE SOUZA", email: "", site: "", lattes: ""},
+                {nome: "RENATO CZARNOTTA", email: "", site: "", lattes: ""},
+                {nome: "RENATO HENRIQUE DA LUZ", email: "", site: "", lattes: ""},
+                {nome: "RICARDO DANIEL ALVES LOPES", email: "", site: "", lattes: ""},
+                {nome: "RICARDO HERRERO MARTINS DE CARVALHO", email: "", site: "", lattes: ""},
+                {nome: "RICARDO SANTIN", email: "", site: "", lattes: ""},
+                {nome: "RODRIGO ANTUNES", email: "", site: "", lattes: ""},
+                {nome: "ROGERIO BARBOSA DA SILVA", email: "GERAO_GERAO@HOTMAIL.COM", site: "", lattes: ""},
+                {nome: "ROMILDO DE CAMPOS PARADELO JUNIOR", email: "", site: "", lattes: ""},
+                {nome: "ROSA DE SOUZA OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "ROSANE MARGARITELLI MOREIRA", email: "", site: "", lattes: ""},
+                {nome: "RUBENS DE OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "RUDIMAR LUIZ DE OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "RUTE AMADO DE MOURA", email: "", site: "", lattes: ""},
+                {nome: "SAMUEL DE ALMEIDA RIBEIRO", email: "samuel.ribeiro33@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "SANDRA HELENA DA SILVA DE SANTIS", email: "", site: "", lattes: ""},
+                {nome: "SANDRA RIBEIRO COSTA DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "SANDRO MARTINS VARGAS", email: "", site: "", lattes: ""},
+                {nome: "SERGIO TAVARES", email: "sergio.tavares@etec.sp.gov.br", site: "https://sites.google.com/site/tavaresst/", lattes: "http://lattes.cnpq.br/2406666178413864"},
+                {nome: "SHAIENE DE CARVALHO SILVA", email: "", site: "", lattes: ""},
+                {nome: "SILVIA CIRLENE PULTRINI", email: "", site: "", lattes: ""},
+                {nome: "SILVIA HELENA DE ARAUJO BUENO", email: "", site: "", lattes: ""},
+                {nome: "SOLANGE CASELLA ALBUQUERQUE", email: "solange.albuquerque5@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "TADEU SILVESTRE DA SILVA", email: "", site: "", lattes: ""},
+                {nome: "TANIA SAYURI ODA SANTANA", email: "tania.santana6@etec.sp.gov.br", site: "www.etectm.com", lattes: ""},
+                {nome: "TARCISIO OLIVEIRA VASCONCELOS", email: "", site: "", lattes: ""},
+                {nome: "TATIANA DOS SANTOS", email: "thati_ef@yahoo.com.br", site: "", lattes: ""},
+                {nome: "TATIANE RUIZ FALCONI", email: "", site: "", lattes: ""},
+                {nome: "THALES BIANCHI TOLEDO", email: "", site: "", lattes: ""},
+                {nome: "THALITA ALMEIDA MARTINS PESSOA", email: "thalita_tau@hotmail.com", site: "", lattes: ""},
+                {nome: "THIAGO MARCELO DE OLIVEIRA", email: "", site: "", lattes: ""},
+                {nome: "THIAGO TEIXEIRA", email: "thiago.educ@hotmail.com", site: "www.facebook.com/profthiagoteixeira", lattes: "http://lattes.cnpq.br/8064426378547758"},
+                {nome: "TIZIANO GAVIOLI", email: "tiziano.gavioli01@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "VALDECI PEREIRA DE ALMEIDA", email: "vpaphk@hotmail.com", site: "", lattes: ""},
+                {nome: "VALDOMIRO GONÇALVES CERQUEIRA", email: "valdomirocerqueira8@gmail.com", site: "", lattes: ""},
+                {nome: "VALERIA PROFITTE", email: "valeprofit@msn.com", site: "", lattes: ""},
+                {nome: "VANDERLENA ABREU LIMA", email: "vanderlena.lima@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "VANUSKA MENDES DOS REIS", email: "", site: "", lattes: ""},
+                {nome: "VERA LUCIA PINTO", email: "veralucia.pinzon.pinto@gmail.com", site: "", lattes: ""},
+                {nome: "VERA LUCIA SANTOS SILVA", email: "vera.silva46@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "VERUSKA MESQUITA DE SOUSA MORAZOTTI", email: "", site: "", lattes: ""},
+                {nome: "VILMAR IDELFONSO DE OLIVEIRA", email: "vilmar.oliveira2@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "VINICIUS DE LIRA TEIXEIRA", email: "", site: "", lattes: ""},
+                {nome: "WALDICE CAROLINA DA SILVA", email: "waldice.silva01@etec.sp.gov.br", site: "", lattes: ""},
+                {nome: "WALTER JOSE SILVA", email: "", site: "", lattes: ""},
+                {nome: "WENDER VANDO ASSIS PEREIRA", email: "", site: "", lattes: ""},
+                {nome: "WILSON MITIHARU SHIBATA", email: "", site: "", lattes: ""},
+                {nome: "WILTON CAMPOS MARCELINO", email: "", site: "", lattes: ""},
+                {nome: "ZELIA MARIA NOGUEIRA BRITSC", email: "", site: "", lattes: ""}
+            ];
+            
+            // Preencher a tabela com os dados
+            const tableBody = document.getElementById('teacherTableBody');
+            
+            professores.forEach(professor => {
+                const row = document.createElement('tr');
+                
+                // Formatar email
+                let emailHTML = professor.email ? 
+                    `<a href="mailto:${professor.email}" class="email-link">${professor.email}</a>` : 
+                    '<span class="text-secondary">-</span>';
+                
+                // Formatar site
+                let siteHTML = professor.site ? 
+                    (professor.site.startsWith('http') ? 
+                        `<a href="${professor.site}" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> Site</a>` : 
+                        `<span>${professor.site}</span>`) : 
+                    '<span class="text-secondary">-</span>';
+                
+                // Formatar Lattes
+                let lattesHTML = professor.lattes ? 
+                    (professor.lattes.startsWith('http') ? 
+                        `<a href="${professor.lattes}" target="_blank" class="external-link"><i class="fas fa-graduation-cap"></i> Lattes</a>` : 
+                        `<span>${professor.lattes}</span>`) : 
+                    '<span class="text-secondary">-</span>';
+                
+                row.innerHTML = `
+                    <td><strong>${professor.nome}</strong></td>
+                    <td>${emailHTML}</td>
+                    <td>${siteHTML}</td>
+                    <td>${lattesHTML}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Implementar busca
+            const searchInput = document.getElementById('searchInput');
+            const noResults = document.getElementById('noResults');
+            
+            searchInput.addEventListener('input', function() {
+                const searchText = this.value.toLowerCase();
+                const rows = tableBody.getElementsByTagName('tr');
+                let found = false;
+                
+                for (let row of rows) {
+                    const name = row.cells[0].textContent.toLowerCase();
+                    if (name.includes(searchText)) {
+                        row.style.display = '';
+                        found = true;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+                
+                noResults.style.display = found ? 'none' : 'flex';
+            });
+        });
+    </script>
+</body>
+</html>

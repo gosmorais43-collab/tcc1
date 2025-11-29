@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital - Centro Paula Souza</title>
+    <link rel="stylesheet" href="livros.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Header CPS -->
+    <header class="cps-header">
+        <div class="header-container">
+            <div class="logos">
+                <!-- Logos oficiais do CPS e Governo SP -->
+                <img src="centro-paula-souza-logo.svg" alt="Centro Paula Souza - Educação profissional pública de qualidade" class="logo-cps" 
+                     onerror="this.style.display='none'; document.getElementById('cps-text').style.display='block'">
+                <div id="cps-text" class="logo-text" style="display: none;">
+                    <strong>CENTRO PAULA SOUZA</strong>
+                </div>
+                
+                <div class="logo-separator"></div>
+                
+                <img src="logo-governo-do-estado-sp.png" alt="Governo do Estado de São Paulo - Educação transforma" class="logo-governo"
+                     onerror="this.style.display='none'; document.getElementById('gov-text').style.display='block'">
+                <div id="gov-text" class="logo-text" style="display: none;">
+                    <strong>GOVERNO DO ESTADO DE SÃO PAULO</strong>
+                </div>
+            </div>
+            <div class="header-content">
+                <h1 class="cps-title">
+                    <i class="fas fa-book"></i>
+                    BIBLIOTECA DIGITAL
+                </h1>
+                <p class="cps-subtitle">Livros das matérias da grade curricular</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seletor de Tema -->
+    <div class="theme-selector">
+        <div class="theme-toggle">
+            <i class="theme-icon fas fa-moon"></i>
+            <span class="theme-text">Modo Escuro</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Estatísticas -->
+        <div class="stats-section">
+            <div class="cps-card stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total de Livros</h3>
+                    <p id="totalBooks">0</p>
+                </div>
+            </div>
+            <div class="cps-card stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Matérias</h3>
+                    <p id="totalSubjects">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters-section cps-card">
+            <div class="filter-group">
+                <label for="subjectFilter" class="cps-label">Filtrar por Matéria:</label>
+                <select id="subjectFilter" class="cps-select">
+                    <option value="all">Todas as Matérias</option>
+                    <option value="matematica">Matemática</option>
+                    <option value="portugues">Português</option>
+                    <option value="fisica">Física</option>
+                    <option value="quimica">Química</option>
+                    <option value="biologia">Biologia</option>
+                    <option value="historia">História</option>
+                    <option value="geografia">Geografia</option>
+                    <option value="ingles">Inglês</option>
+                    <option value="espanhol">Espanhol</option>
+                    <option value="filosofia">Filosofia</option>
+                    <option value="sociologia">Sociologia</option>
+                    <option value="artes">Artes</option>
+                    <option value="educacao-fisica">Educação Física</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="searchBooks" class="cps-label">Buscar Livros:</label>
+                <div class="search-container">
+                    <input type="text" id="searchBooks" class="cps-input" placeholder="Digite o nome do livro ou autor...">
+                    <i class="search-icon fas fa-search"></i>
+                </div>
+            </div>
+        </div>
+
+       
+
+        <!-- Container de Livros -->
+        <div class="books-container" id="booksContainer">
+            <!-- EXEMPLO 1: Matemática -->
+            <div class="book-card cps-card" data-subject="matematica" data-title="Matemática - Volume 1" data-author="Carlos Alberto">
+                <div class="book-cover cps-bg-azul">
+                    <i class="subject-icon fas fa-calculator"></i>
+                </div>
+                <div class="book-content">
+                    <span class="book-category cps-badge">Matemática</span>
+                    <h3 class="book-title">Matemática - Volume 1</h3>
+                    <div class="book-author">
+                        <i class="fas fa-user-edit"></i>
+                        Carlos Alberto
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-calendar"></i> Adicionado em: 15/04/2024</span>
+                        <span><i class="fas fa-file-pdf"></i> PDF - 2.3 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="cps-btn cps-btn-secondary" onclick="viewPdf('matematica-volume1.pdf')">
+                            <i class="fas fa-eye"></i>
+                            Visualizar
+                        </button>
+                        <button class="cps-btn cps-btn-primary" onclick="downloadBook('matematica-volume1.pdf')">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 2: Português -->
+            <div class="book-card cps-card" data-subject="portugues" data-title="Gramática da Língua Portuguesa" data-author="Maria Silva">
+                <div class="book-cover cps-bg-laranja">
+                    <i class="subject-icon fas fa-pen-fancy"></i>
+                </div>
+                <div class="book-content">
+                    <span class="book-category cps-badge">Português</span>
+                    <h3 class="book-title">Gramática da Língua Portuguesa</h3>
+                    <div class="book-author">
+                        <i class="fas fa-user-edit"></i>
+                        Maria Silva
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-calendar"></i> Adicionado em: 14/04/2024</span>
+                        <span><i class="fas fa-file-pdf"></i> PDF - 1.8 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="cps-btn cps-btn-secondary" onclick="viewPdf('gramatica-portugues.pdf')">
+                            <i class="fas fa-eye"></i>
+                            Visualizar
+                        </button>
+                        <button class="cps-btn cps-btn-primary" onclick="downloadBook('gramatica-portugues.pdf')">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADICIONE SEUS LIVROS AQUI -->
+            
+        </div>
+
+     
+
+    <!-- Modal de Visualização do PDF -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content cps-card large">
+            <span class="close-modal" onclick="closePdfModal()">&times;</span>
+            <div class="pdf-viewer" id="pdfViewer">
+                <div class="pdf-placeholder">
+                    <i class="pdf-icon fas fa-book"></i>
+                    <h3 id="pdfTitle">Visualizador de PDF</h3>
+                    <p id="pdfDescription">O PDF será carregado aqui...</p>
+                </div>
+            </div>
+            <div class="pdf-actions">
+                <button class="cps-btn cps-btn-secondary" onclick="downloadPdf()">
+                    <i class="fas fa-download"></i>
+                    Download
+                </button>
+                <button class="cps-btn cps-btn-secondary" onclick="printPdf()">
+                    <i class="fas fa-print"></i>
+                    Imprimir
+                </button>
+                <button class="cps-btn cps-btn-primary" onclick="closePdfModal()">
+                    <i class="fas fa-times"></i>
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="livros.js"></script>
+</body>
+</html>

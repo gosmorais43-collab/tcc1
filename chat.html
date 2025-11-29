@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat com Diretoria - ETEC Takashi Morita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- Header Oficial CPS -->
+    <header class="cps-header">
+        <div class="header-container">
+            <div class="governo-sp-banner">
+                <div class="container">
+                    <img src="logo-governo-do-estado-sp.png" 
+                         alt="Governo do Estado de São Paulo" class="governo-logo">
+                </div>
+            </div>
+            
+            <div class="cps-main-header">
+                <div class="container">
+                    <div class="header-content">
+                        <div class="cps-logo-section">
+                            <img src="centro-paula-souza-logo.svg" 
+                                 alt="Centro Paula Souza" class="cps-logo">
+                        </div>
+                        
+                        <div class="school-info">
+                            <h1>ETEC Takashi Morita</h1>
+                            <p>Centro Paula Souza - Educação Profissional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout-container">
+        <!-- Seletor de Tema -->
+        <div class="theme-selector">
+            <button class="theme-toggle">
+                <i class="theme-icon fas fa-moon"></i>
+                <span class="theme-text">Modo Escuro</span>
+            </button>
+        </div>
+
+        <!-- Conteúdo Principal do Chat -->
+        <main class="chat-main-content">
+            <div class="chat-header-section">
+                <div class="chat-title">
+                    <h1>
+                        <i class="fas fa-comments"></i>
+                        Chat com a Diretoria
+                    </h1>
+                    <p class="chat-subtitle">Comunicação direta com a equipe diretiva da escola</p>
+                </div>
+                
+                <div class="chat-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Online Agora</h3>
+                            <p id="onlineNow">3</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Tempo de Resposta</h3>
+                            <p id="responseTime">15min</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-interface">
+                <!-- Sidebar de Departamentos -->
+                <aside class="chat-sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">
+                            <i class="fas fa-users"></i>
+                            Setores da Diretoria
+                        </h3>
+                        
+                        <div class="department-list">
+                            <div class="department-item active" data-department="all">
+                                <div class="dept-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="dept-info">
+                                    <h4>Todos os Setores</h4>
+                                    <span class="dept-status online">Online</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-item" data-department="pedagogica">
+                                <div class="dept-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="dept-info">
+                                    <h4>Coord. Pedagógica</h4>
+                                    <span class="dept-status online">Online</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-item" data-department="administrativa">
+                                <div class="dept-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="dept-info">
+                                    <h4>Administrativo</h4>
+                                    <span class="dept-status away">2 min</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-item" data-department="secretaria">
+                                <div class="dept-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="dept-info">
+                                    <h4>Secretaria</h4>
+                                    <span class="dept-status online">Online</span>
+                                </div>
+                            </div>
+                            
+                            <div class="department-item" data-department="disciplina">
+                                <div class="dept-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="dept-info">
+                                    <h4>Orientação Educacional</h4>
+                                    <span class="dept-status away">5 min</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h4 class="sidebar-title">
+                            <i class="fas fa-bolt"></i>
+                            Ações Rápidas
+                        </h4>
+                        <div class="quick-actions">
+                            <button class="cps-button outline quick-btn" onclick="sendQuickMessage('agendamento')">
+                                <i class="fas fa-calendar-check"></i>
+                                Agendar Reunião
+                            </button>
+                            <button class="cps-button outline quick-btn" onclick="sendQuickMessage('documento')">
+                                <i class="fas fa-file-pdf"></i>
+                                Solicitar Documento
+                            </button>
+                            <button class="cps-button outline quick-btn" onclick="sendQuickMessage('duvida')">
+                                <i class="fas fa-question-circle"></i>
+                                Tirar Dúvida
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div class="chat-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Horário de Atendimento: 7h-18h</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-phone"></i>
+                                <span>Emergência: (11) 99999-9999</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email: e300@cps.sp.gov.br</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Área Principal do Chat -->
+                <section class="chat-main-area">
+                    <!-- Cabeçalho do Chat -->
+                    <div class="chat-conversation-header">
+                        <div class="conversation-partner">
+                            <div class="partner-avatar">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <div class="partner-info">
+                                <h3>Diretoria Escolar</h3>
+                                <span class="partner-status online">Online - Respondendo agora</span>
+                            </div>
+                        </div>
+                        <div class="conversation-actions">
+                            <button class="cps-button icon-btn" onclick="toggleTheme()" title="Alternar tema">
+                                <i class="fas fa-palette"></i>
+                            </button>
+                            <button class="cps-button icon-btn" onclick="clearChat()" title="Limpar chat">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="cps-button icon-btn" onclick="exportChat()" title="Exportar conversa">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Container de Mensagens -->
+                    <div class="messages-container" id="messagesContainer">
+                        <!-- Mensagens serão carregadas aqui -->
+                    </div>
+
+                    <!-- Indicador de Digitação -->
+                    <div class="typing-indicator" id="typingIndicator">
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span>Diretoria está digitando...</span>
+                    </div>
+
+                    <!-- Área de Input de Mensagem -->
+                    <div class="message-input-area">
+                        <div class="input-toolbar">
+                            <button class="cps-button icon-btn" onclick="toggleEmojis()" title="Emojis">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <button class="cps-button icon-btn" onclick="attachFile()" title="Anexar arquivo">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="cps-button icon-btn" onclick="showQuickOptions()" title="Opções rápidas">
+                                <i class="fas fa-bolt"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="emoji-picker" id="emojiPicker">
+                            <div class="emoji-grid">
+                                <span onclick="addEmoji('😊')">😊</span>
+                                <span onclick="addEmoji('😢')">😢</span>
+                                <span onclick="addEmoji('😠')">😠</span>
+                                <span onclick="addEmoji('👍')">👍</span>
+                                <span onclick="addEmoji('❤️')">❤️</span>
+                                <span onclick="addEmoji('🎉')">🎉</span>
+                                <span onclick="addEmoji('📚')">📚</span>
+                                <span onclick="addEmoji('🏫')">🏫</span>
+                                <span onclick="addEmoji('⏰')">⏰</span>
+                                <span onclick="addEmoji('✅')">✅</span>
+                            </div>
+                        </div>
+                        
+                        <div class="input-container">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Digite sua mensagem para a diretoria..."
+                                rows="1"
+                                class="cps-textarea"
+                            ></textarea>
+                            <button class="cps-button primary send-btn" onclick="sendMessage()" title="Enviar mensagem">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Oficial CPS -->
+    
+
+    <!-- Modal de Confirmação -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmação</h3>
+            <p id="confirmMessage">Tem certeza que deseja realizar esta ação?</p>
+            <div class="modal-actions">
+                <button class="cps-button primary" onclick="confirmAction()">Sim, Confirmar</button>
+                <button class="cps-button secondary" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
